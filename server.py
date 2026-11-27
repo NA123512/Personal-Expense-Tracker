@@ -57,7 +57,7 @@ def get_server_config():
                 return json.load(f)
         except Exception:
             pass
-    return {"budget": 30000.0, "users": [{"name": "Tanvir Ahmed", "email": "student@cse.edu", "password": "123456"}]}
+    return {"budget": 0.0, "users": [{"name": "Tanvir Ahmed", "email": "student@cse.edu", "password": "123456"}]}
 
 def save_server_config(config):
     """Saves server configuration to JSON."""
@@ -100,7 +100,7 @@ class DynamicExpenseHandler(http.server.SimpleHTTPRequestHandler):
 
         elif path == "/api/budget":
             config = get_server_config()
-            self.send_json(200, {"success": True, "budget": config.get("budget", 30000.0)})
+            self.send_json(200, {"success": True, "budget": config.get("budget", 0.0)})
             return
 
         elif path == "/api/users":

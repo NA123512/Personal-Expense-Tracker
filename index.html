@@ -976,8 +976,8 @@
       <div class="kpi-card">
         <div class="kpi-info">
           <span class="kpi-title">TOTAL BUDGET</span>
-          <span class="kpi-value" id="kpiBudget">৳ 30,000.00</span>
-          <span class="kpi-subtitle">Allocated for this period</span>
+          <span class="kpi-value" id="kpiBudget">৳ 0.00</span>
+          <span class="kpi-subtitle" id="kpiBudgetSub">Click 'Edit Budget' to set</span>
         </div>
         <div class="kpi-icon-box" style="background: #e0e7ff; color: #6366f1;">
           👝
@@ -1000,8 +1000,8 @@
       <div class="kpi-card">
         <div class="kpi-info">
           <span class="kpi-title">REMAINING BALANCE</span>
-          <span class="kpi-value" id="kpiRemaining">৳ 30,000.00</span>
-          <span class="kpi-subtitle">Available to spend</span>
+          <span class="kpi-value" id="kpiRemaining">৳ 0.00</span>
+          <span class="kpi-subtitle" id="kpiRemainingSub">Available to spend</span>
         </div>
         <div class="kpi-icon-box" style="background: #e0f2fe; color: #0284c7;">
           ⚖️
@@ -1409,7 +1409,7 @@
     { date: "25-11-2026", category: "Transport", amount: 200.00, note: "Bus fare to campus" }
   ];
 
-  let budget = 30000.00;
+  let budget = 0.00;
   let expenses = [];
   let selectedCategory = "Food";
   let activeCategoryTab = "All";
@@ -1432,8 +1432,11 @@
           expenses = data.expenses;
           const bRes = await fetch(`${SERVER_URL}/api/budget`);
           const bData = await bRes.json();
-          budget = bData.budget || 30000.0;
+          budget = typeof bData.budget === 'number' ? bData.budget : 0.0;
           renderAll();
+          if (budget === 0) {
+            setTimeout(() => openBudgetModal(true), 400);
+          }
           return;
         }
       } catch (err) {
@@ -1448,21 +1451,22 @@
     if (saved) {
       try {
         const parsed = JSON.parse(saved);
-        budget = typeof parsed.budget === 'number' ? parsed.budget : 30000.00;
+        budget = typeof parsed.budget === 'number' ? parsed.budget : 0.00;
         expenses = Array.isArray(parsed.expenses) ? parsed.expenses : [];
       } catch (e) {
-        budget = 30000.00;
+        budget = 0.00;
         expenses = [];
       }
     } else {
-      if (user.email === "student@cse.edu") {
-        budget = 30000.00;
-        expenses = JSON.parse(JSON.stringify(DEFAULT_LIST));
-      } else {
-        budget = 20000.00;
-        expenses = [];
-      }
+      // New user starts with 0 budget and 0 expenses
+      budget = 0.00;
+      expenses = [];
       persist();
+
+      // Automatically prompt the user to enter their own budget amount
+      setTimeout(() => {
+        openBudgetModal(true);
+      }, 400);
     }
   }
 
@@ -1651,9 +1655,24 @@
   }
 
   // Budget Modal
-  function openBudgetModal() {
-    document.getElementById('modalBudgetVal').value = budget;
+  function openBudgetModal(isInitial = false) {
+    const input = document.getElementById('modalBudgetVal');
+    input.value = budget > 0 ? budget : '';
+    input.placeholder = "e.g. 5000";
+
+    const modalTitle = document.querySelector('#budgetModal .modal-box h3');
+    const modalDesc = document.querySelector('#budgetModal .modal-box p');
+
+    if (isInitial || budget === 0) {
+      if (modalTitle) modalTitle.textContent = "🎯 Set Your Initial Budget";
+      if (modalDesc) modalDesc.textContent = "Please enter your target budget for this period so the tracker can calculate alerts and remaining balance.";
+    } else {
+      if (modalTitle) modalTitle.textContent = "⚙️ Edit Monthly Budget";
+      if (modalDesc) modalDesc.textContent = "Update your planned budget to evaluate spending alerts.";
+    }
+
     document.getElementById('budgetModal').style.display = 'flex';
+    setTimeout(() => input.focus(), 120);
   }
 
   function closeBudgetModal() {
@@ -1667,22 +1686,20 @@
       persist();
       renderAll();
       closeBudgetModal();
-      showToast(`Budget updated to ৳ ${budget.toLocaleString()}!`, "⚙️");
+      showToast(`Budget set to ৳ ${budget.toLocaleString()}!`, "⚙️");
+    } else {
+      showToast("Please enter a valid positive budget amount!", "⚠️");
     }
   }
 
   function resetAll() {
-    if (confirm("Reset your expenses data?")) {
-      if (currentUser && currentUser.email === "student@cse.edu") {
-        budget = 30000.00;
-        expenses = JSON.parse(JSON.stringify(DEFAULT_LIST));
-      } else {
-        budget = 20000.00;
-        expenses = [];
-      }
+    if (confirm("Reset your budget and expenses data?")) {
+      budget = 0.00;
+      expenses = [];
       persist();
       renderAll();
-      showToast("Data reset to starting state.", "🔄");
+      showToast("Data reset. Please set your budget.", "🔄");
+      setTimeout(() => openBudgetModal(true), 350);
     }
   }
 
@@ -1748,50 +1765,81 @@
   function renderAll() {
     const filteredByDate = getFilteredExpenses();
     const totalSpent = filteredByDate.reduce((s, x) => s + x.amount, 0);
-    const remaining = budget - totalSpent;
+    const remaining = budget > 0 ? (budget - totalSpent) : 0;
     const percent = budget > 0 ? (totalSpent / budget) * 100 : 0;
 
     // KPI Cards
-    document.getElementById('kpiBudget').textContent = `৳ ${budget.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    const kpiBudgetEl = document.getElementById('kpiBudget');
+    const kpiBudgetSubEl = document.getElementById('kpiBudgetSub');
+    const kpiRemEl = document.getElementById('kpiRemaining');
+    const kpiRemSubEl = document.getElementById('kpiRemainingSub');
+
+    if (budget > 0) {
+      kpiBudgetEl.textContent = `৳ ${budget.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+      if (kpiBudgetSubEl) kpiBudgetSubEl.textContent = `Allocated for this period`;
+      kpiRemEl.textContent = `৳ ${remaining.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+      if (kpiRemSubEl) kpiRemSubEl.textContent = remaining >= 0 ? `Available to spend` : `Over budget!`;
+    } else {
+      kpiBudgetEl.textContent = `৳ 0.00`;
+      if (kpiBudgetSubEl) kpiBudgetSubEl.innerHTML = `<span style="color:#0284c7; cursor:pointer; font-weight:700;" onclick="openBudgetModal(true)">👉 Click to set budget</span>`;
+      kpiRemEl.textContent = `৳ 0.00`;
+      if (kpiRemSubEl) kpiRemSubEl.textContent = `Budget not set yet`;
+    }
+
     document.getElementById('kpiSpent').textContent = `৳ ${totalSpent.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
     document.getElementById('kpiCount').textContent = `${filteredByDate.length} record(s) in view`;
-    document.getElementById('kpiRemaining').textContent = `৳ ${remaining.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-    document.getElementById('kpiPercent').textContent = `${percent.toFixed(1)}%`;
 
-    // Progress Bar
+    // Progress Bar & Alerts
     const pBar = document.getElementById('progressBar');
-    pBar.style.width = `${Math.min(percent, 100)}%`;
-    document.getElementById('progressText').textContent = `${percent.toFixed(1)}% Used`;
-
-    // Alerts
+    const progressText = document.getElementById('progressText');
     const banner = document.getElementById('alertBanner');
     const alertText = document.getElementById('alertText');
     const statusText = document.getElementById('kpiStatus');
     const statusIconBox = document.getElementById('kpiStatusIconBox');
 
-    if (totalSpent > budget) {
+    if (budget === 0) {
+      document.getElementById('kpiPercent').textContent = `0.0%`;
+      pBar.style.width = `0%`;
+      progressText.textContent = `No budget set`;
+      banner.className = "alert-banner";
+      banner.querySelector("span:first-child").textContent = "🎯";
+      alertText.innerHTML = `<strong>Budget Not Set:</strong> Please click <strong>'Edit Budget'</strong> above to enter your monthly budget.`;
+      statusText.textContent = "Budget not set";
+      statusIconBox.style.background = "#e0f2fe";
+      statusIconBox.style.color = "#0284c7";
+      statusIconBox.textContent = "🎯";
+    } else if (totalSpent > budget) {
+      document.getElementById('kpiPercent').textContent = `${percent.toFixed(1)}%`;
       banner.className = "alert-banner danger";
       banner.querySelector("span:first-child").textContent = "🚨";
       alertText.textContent = `DANGER ALERT! You have exceeded your budget by ৳ ${(totalSpent - budget).toFixed(2)} (Over 100%). Stop spending!`;
       pBar.style.background = "#ef4444";
+      pBar.style.width = `100%`;
+      progressText.textContent = `${percent.toFixed(1)}% Used`;
       statusText.textContent = "Danger! Over budget";
       statusIconBox.style.background = "#fee2e2";
       statusIconBox.style.color = "#dc2626";
       statusIconBox.textContent = "🚨";
     } else if (percent >= 80.0) {
+      document.getElementById('kpiPercent').textContent = `${percent.toFixed(1)}%`;
       banner.className = "alert-banner warning";
       banner.querySelector("span:first-child").textContent = "⚠️";
       alertText.textContent = `WARNING ALERT! You have consumed ${percent.toFixed(1)}% of your budget. Remaining: ৳ ${remaining.toFixed(2)}. Spend carefully!`;
       pBar.style.background = "#f59e0b";
+      pBar.style.width = `${Math.min(percent, 100)}%`;
+      progressText.textContent = `${percent.toFixed(1)}% Used`;
       statusText.textContent = "Warning! Near limit";
       statusIconBox.style.background = "#fef3c7";
       statusIconBox.style.color = "#d97706";
       statusIconBox.textContent = "⚠️";
     } else {
+      document.getElementById('kpiPercent').textContent = `${percent.toFixed(1)}%`;
       banner.className = "alert-banner";
       banner.querySelector("span:first-child").textContent = "✅";
       alertText.textContent = `STATUS SAFE! You are well within your budget. Remaining balance: ৳ ${remaining.toFixed(2)}.`;
       pBar.style.background = "linear-gradient(90deg, #0369a1, #10b981)";
+      pBar.style.width = `${Math.min(percent, 100)}%`;
+      progressText.textContent = `${percent.toFixed(1)}% Used`;
       statusText.textContent = "Safe & within limit";
       statusIconBox.style.background = "#dcfce7";
       statusIconBox.style.color = "#16a34a";
