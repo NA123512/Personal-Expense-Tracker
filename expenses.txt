@@ -1,0 +1,5 @@
+24-11-2026 Food 120.00 Lunch with friends
+25-11-2026 Transport 40.00 Bus fare to campus
+26-11-2026 Study 350.00 Programming Books
+26-11-2026 Others 50.00 Mobile Recharge
+20-3-3036 Food 20.00 burger

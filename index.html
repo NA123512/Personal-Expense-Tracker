@@ -1,0 +1,1519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Personal Expense Tracker - Modern Dashboard</title>
+  <link rel="icon" type="image/jpeg" href="pet_logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #e0f2fe 0%, #f0fdf4 50%, #eff6ff 100%);
+      --card-bg: #ffffff;
+      --card-border: #bae6fd;
+      --card-shadow: 0 8px 24px rgba(186, 230, 253, 0.45);
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --primary-cyan: #0284c7;
+      --primary-light: #38bdf8;
+      --safe-green: #10b981;
+      --warning-amber: #f59e0b;
+      --danger-red: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: var(--bg-gradient);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 24px 20px;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+
+    /* ==========================================================================
+       LOGIN & REGISTRATION STYLES
+       ========================================================================== */
+    .auth-wrapper {
+      min-height: 80vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 0;
+    }
+
+    .auth-card {
+      background: var(--card-bg);
+      border: 1.5px solid var(--card-border);
+      border-radius: 24px;
+      padding: 36px 32px;
+      width: 100%;
+      max-width: 440px;
+      box-shadow: 0 16px 40px rgba(186, 230, 253, 0.6);
+      text-align: center;
+      position: relative;
+    }
+
+    .auth-pet-logo {
+      width: 72px;
+      height: 72px;
+      object-fit: cover;
+      border-radius: 18px;
+      box-shadow: 0 8px 24px rgba(2, 132, 199, 0.25);
+      border: 1.5px solid #bae6fd;
+      margin: 0 auto 16px auto;
+      display: block;
+    }
+
+    .auth-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+
+    .auth-sub {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+    }
+
+    .auth-tabs {
+      display: flex;
+      background: #f0f9ff;
+      border: 1.5px solid #bae6fd;
+      border-radius: 12px;
+      padding: 4px;
+      margin-bottom: 20px;
+      gap: 4px;
+    }
+
+    .auth-tab-btn {
+      flex: 1;
+      padding: 8px 12px;
+      border-radius: 9px;
+      font-size: 0.825rem;
+      font-weight: 700;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .auth-tab-btn.active {
+      background: #ffffff;
+      color: #0284c7;
+      box-shadow: 0 2px 8px rgba(2, 132, 199, 0.15);
+    }
+
+    .auth-form {
+      text-align: left;
+    }
+
+    .auth-form .form-group {
+      margin-bottom: 14px;
+    }
+
+    .auth-input-wrapper {
+      position: relative;
+    }
+
+    .auth-input-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #0284c7;
+      font-size: 14px;
+    }
+
+    .auth-input {
+      width: 100%;
+      background: #f0f9ff;
+      border: 1.5px solid #bae6fd;
+      border-radius: 12px;
+      padding: 10px 14px 10px 36px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #0f172a;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    .auth-input:focus {
+      border-color: #0284c7;
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+    }
+
+    .btn-auth-submit {
+      width: 100%;
+      background: #0ea5e9;
+      color: white;
+      border-radius: 14px;
+      padding: 13px;
+      font-size: 1rem;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(14, 165, 233, 0.35);
+      margin-top: 16px;
+      transition: all 0.2s ease;
+    }
+    .btn-auth-submit:hover {
+      background: #0284c7;
+      transform: translateY(-1px);
+    }
+
+    /* ==========================================================================
+       DASHBOARD STYLES
+       ========================================================================== */
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-pet-logo {
+      width: 52px;
+      height: 52px;
+      object-fit: cover;
+      border-radius: 14px;
+      box-shadow: 0 4px 14px rgba(2, 132, 199, 0.22);
+      border: 1.5px solid #bae6fd;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .brand-title h1 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-title p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    /* User Profile Pill in Header */
+    .user-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      border: 1.5px solid #bae6fd;
+      padding: 5px 12px 5px 8px;
+      border-radius: 999px;
+      box-shadow: 0 2px 8px rgba(186, 230, 253, 0.4);
+    }
+
+    .user-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0284c7, #38bdf8);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .user-name-text {
+      font-size: 0.825rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .btn-logout {
+      background: transparent;
+      border: none;
+      color: #ef4444;
+      font-size: 0.775rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding-left: 6px;
+      border-left: 1px solid #e2e8f0;
+      transition: opacity 0.2s;
+    }
+    .btn-logout:hover {
+      opacity: 0.8;
+      text-decoration: underline;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 15px;
+      font-size: 0.825rem;
+      font-weight: 700;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: none;
+      text-decoration: none;
+    }
+
+    .btn-edit-budget {
+      background: #ffffff;
+      border: 1.5px solid #7dd3fc;
+      color: #0284c7;
+    }
+    .btn-edit-budget:hover {
+      background: #f0f9ff;
+    }
+
+    .btn-download {
+      background: linear-gradient(135deg, #38bdf8, #0284c7);
+      color: white;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);
+    }
+    .btn-download:hover {
+      opacity: 0.95;
+      transform: translateY(-1px);
+    }
+
+    .btn-reset {
+      background: #f87171;
+      color: white;
+      box-shadow: 0 4px 12px rgba(248, 113, 113, 0.25);
+    }
+    .btn-reset:hover {
+      background: #ef4444;
+    }
+
+    /* KPI Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .kpi-card {
+      background: var(--card-bg);
+      border: 1.5px solid var(--card-border);
+      border-radius: 20px;
+      padding: 20px 22px;
+      box-shadow: var(--card-shadow);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      position: relative;
+    }
+
+    .kpi-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .kpi-title {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: #475569;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 6px;
+    }
+
+    .kpi-value {
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+
+    .kpi-subtitle {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .kpi-icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    /* Alert Banner */
+    .alert-banner {
+      background: #dcfce7;
+      border: 1.5px solid #86efac;
+      color: #166534;
+      border-radius: 14px;
+      padding: 13px 18px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.925rem;
+      font-weight: 700;
+    }
+
+    .alert-banner.warning {
+      background: #fef3c7;
+      border-color: #fcd34d;
+      color: #92400e;
+    }
+
+    .alert-banner.danger {
+      background: #fee2e2;
+      border-color: #fca5a5;
+      color: #991b1b;
+    }
+
+    /* Budget Progress */
+    .progress-section {
+      margin-bottom: 22px;
+    }
+
+    .progress-labels {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: #1e293b;
+    }
+
+    .progress-track {
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, #0369a1, #10b981);
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+
+    /* Bottom Grid */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 960px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background: var(--card-bg);
+      border: 1.5px solid var(--card-border);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: var(--card-shadow);
+    }
+
+    .panel-header-blue {
+      color: #0284c7;
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: #334155;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+    }
+
+    .input-pill {
+      width: 100%;
+      background: #f0f9ff;
+      border: 1.5px solid #bae6fd;
+      border-radius: 12px;
+      padding: 11px 14px;
+      color: #0f172a;
+      font-size: 0.9rem;
+      font-weight: 600;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+    .input-pill:focus {
+      border-color: #0284c7;
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+    }
+
+    .category-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .cat-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+      transition: all 0.2s ease;
+      text-transform: uppercase;
+    }
+
+    .cat-food { background: #38bdf8; color: white; }
+    .cat-transport { background: #ffe4e6; color: #e11d48; }
+    .cat-study { background: #ede9fe; color: #7c3aed; }
+    .cat-others { background: #dcfce7; color: #15803d; }
+
+    .cat-btn.inactive {
+      opacity: 0.6;
+      filter: grayscale(30%);
+    }
+
+    .btn-submit-expense {
+      width: 100%;
+      background: linear-gradient(135deg, #0284c7, #38bdf8);
+      color: white;
+      border-radius: 12px;
+      padding: 13px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(2, 132, 199, 0.3);
+      margin-top: 8px;
+      transition: all 0.2s ease;
+    }
+    .btn-submit-expense:hover {
+      opacity: 0.95;
+      transform: translateY(-1px);
+    }
+
+    /* Right Panel Top */
+    .top-analytics-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .search-filter-col {
+      flex: 1;
+      min-width: 260px;
+    }
+
+    .search-input-wrapper {
+      position: relative;
+      margin-bottom: 12px;
+    }
+
+    .search-input-wrapper input {
+      width: 100%;
+      background: #f0f9ff;
+      border: 1.5px solid #bae6fd;
+      border-radius: 12px;
+      padding: 9px 12px 9px 36px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      outline: none;
+      color: #0f172a;
+    }
+    .search-input-wrapper input:focus {
+      border-color: #0284c7;
+      background: #fff;
+    }
+
+    .search-icon-pos {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #0284c7;
+      font-size: 14px;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pill-tab {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      color: #64748b;
+      transition: all 0.15s ease;
+    }
+
+    .pill-tab.active {
+      background: #38bdf8;
+      color: white;
+      border-color: #38bdf8;
+    }
+
+    /* Charts Row */
+    .charts-row {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .chart-box {
+      text-align: center;
+    }
+
+    .chart-title {
+      font-size: 0.725rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 6px;
+    }
+
+    .chart-container {
+      width: 80px;
+      height: 80px;
+      position: relative;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .table-section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .table-section-header h2 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .table-tools {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-tool {
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 0.775rem;
+      font-weight: 700;
+      background: #f0f9ff;
+      border: 1.5px solid #bae6fd;
+      color: #0284c7;
+      cursor: pointer;
+    }
+    .btn-tool:hover {
+      background: #e0f2fe;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    thead th {
+      font-size: 0.725rem;
+      font-weight: 800;
+      color: #0f172a;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 10px 12px;
+      border-bottom: 1.5px solid #e2e8f0;
+    }
+
+    tbody td {
+      padding: 12px;
+      font-size: 0.85rem;
+      border-bottom: 1px solid #f1f5f9;
+      vertical-align: middle;
+      color: #334155;
+    }
+
+    tbody tr:hover {
+      background: #f8fafc;
+    }
+
+    .col-no { color: #94a3b8; font-weight: 600; }
+    .badge-cat {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.725rem;
+      font-weight: 700;
+    }
+
+    .badge-food { background: #38bdf8; color: white; }
+    .badge-transport { background: #f43f5e; color: white; }
+    .badge-study { background: #8b5cf6; color: white; }
+    .badge-others { background: #10b981; color: white; }
+
+    .desc-cell { font-weight: 600; color: #0f172a; }
+    .amount-cell { font-weight: 800; color: #0f172a; }
+
+    .btn-delete-row {
+      background: transparent;
+      border: none;
+      color: #94a3b8;
+      cursor: pointer;
+      font-size: 16px;
+      transition: color 0.15s ease;
+    }
+    .btn-delete-row:hover { color: #ef4444; }
+
+    /* Modal for Edit Budget */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.4);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+    }
+
+    .modal-box {
+      background: white;
+      border-radius: 20px;
+      padding: 24px;
+      width: 90%;
+      max-width: 400px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      border: 1.5px solid #bae6fd;
+    }
+
+    .modal-box h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      color: #0f172a;
+    }
+
+    .modal-btns {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 18px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- ========================================================================
+       SECTION 1: AUTHENTICATION (LOGIN / SIGN UP) VIEW
+       ======================================================================== -->
+  <div id="authSection" class="auth-wrapper">
+    <div class="auth-card">
+      <img src="pet_logo.jpg" alt="PET Logo" class="auth-pet-logo">
+      <h2 class="auth-title">Welcome to Expense Tracker</h2>
+      <p class="auth-sub">Manage budgets, track daily spending & get alerts</p>
+
+      <!-- Auth Tabs: Sign In / Create Account -->
+      <div class="auth-tabs">
+        <button id="tabSignIn" class="auth-tab-btn active" onclick="switchAuthTab('login')">
+          Sign In
+        </button>
+        <button id="tabSignUp" class="auth-tab-btn" onclick="switchAuthTab('register')">
+          Create Account
+        </button>
+      </div>
+
+      <!-- Auth Form -->
+      <form id="authForm" class="auth-form" onsubmit="handleAuthSubmit(event)">
+        <!-- Full Name (Only for Sign Up) -->
+        <div id="authNameGroup" class="form-group" style="display: none;">
+          <label class="form-label">FULL NAME</label>
+          <div class="auth-input-wrapper">
+            <span class="auth-input-icon">👤</span>
+            <input type="text" id="authName" class="auth-input" placeholder="e.g. John Doe">
+          </div>
+        </div>
+
+        <!-- Email or Username -->
+        <div class="form-group">
+          <label class="form-label">EMAIL OR USERNAME</label>
+          <div class="auth-input-wrapper">
+            <span class="auth-input-icon">✉️</span>
+            <input type="text" id="authEmail" class="auth-input" placeholder="student@cse.edu" required>
+          </div>
+        </div>
+
+        <!-- Password -->
+        <div class="form-group">
+          <label class="form-label">PASSWORD</label>
+          <div class="auth-input-wrapper">
+            <span class="auth-input-icon">🔒</span>
+            <input type="password" id="authPass" class="auth-input" placeholder="••••••••" required>
+          </div>
+        </div>
+
+        <button type="submit" id="btnAuthSubmit" class="btn-auth-submit">
+          Sign In
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       SECTION 2: MAIN DASHBOARD VIEW (Visible when Logged In)
+       ======================================================================== -->
+  <div id="dashboardSection" style="display: none;">
+
+    <!-- Header -->
+    <header>
+      <div class="brand">
+        <img src="pet_logo.jpg" alt="PET Logo" class="brand-pet-logo">
+        <div class="brand-title">
+          <h1>Personal Expense Tracker</h1>
+          <p>Interactive Budget & Spending Dashboard</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <!-- Logged-in User Profile Pill -->
+        <div class="user-pill">
+          <div class="user-avatar" id="userInitial">S</div>
+          <span class="user-name-text" id="userNameLabel">Student</span>
+          <button class="btn-logout" onclick="handleLogout()">Logout</button>
+        </div>
+
+        <button class="btn btn-edit-budget" onclick="openBudgetModal()">
+          ⚙️ Edit Budget
+        </button>
+        <button class="btn btn-download" onclick="downloadExpensesTxt()">
+          📥 Download expenses.txt
+        </button>
+        <button class="btn btn-reset" onclick="resetAll()">
+          🗑️ Reset
+        </button>
+      </div>
+    </header>
+
+    <!-- 4 KPI Cards -->
+    <div class="kpi-grid">
+      <!-- 1. Total Budget -->
+      <div class="kpi-card">
+        <div class="kpi-info">
+          <span class="kpi-title">TOTAL BUDGET</span>
+          <span class="kpi-value" id="kpiBudget">৳ 30,000.00</span>
+          <span class="kpi-subtitle">Allocated for this period</span>
+        </div>
+        <div class="kpi-icon-box" style="background: #e0e7ff; color: #6366f1;">
+          👝
+        </div>
+      </div>
+
+      <!-- 2. Total Spent -->
+      <div class="kpi-card">
+        <div class="kpi-info">
+          <span class="kpi-title">TOTAL SPENT</span>
+          <span class="kpi-value" id="kpiSpent">৳ 5,070.00</span>
+          <span class="kpi-subtitle" id="kpiCount">5 record(s) logged</span>
+        </div>
+        <div class="kpi-icon-box" style="background: #ffedd5; color: #ea580c;">
+          💰
+        </div>
+      </div>
+
+      <!-- 3. Remaining Balance -->
+      <div class="kpi-card">
+        <div class="kpi-info">
+          <span class="kpi-title">REMAINING BALANCE</span>
+          <span class="kpi-value" id="kpiRemaining">৳ 24,930.00</span>
+          <span class="kpi-subtitle">Available to spend</span>
+        </div>
+        <div class="kpi-icon-box" style="background: #e0f2fe; color: #0284c7;">
+          ⚖️
+        </div>
+      </div>
+
+      <!-- 4. Budget Status -->
+      <div class="kpi-card">
+        <div class="kpi-info">
+          <span class="kpi-title">BUDGET STATUS</span>
+          <span class="kpi-value" id="kpiPercent">16.9%</span>
+          <span class="kpi-subtitle" id="kpiStatus">Safe & within limit</span>
+        </div>
+        <div class="kpi-icon-box" id="kpiStatusIconBox" style="background: #dcfce7; color: #16a34a;">
+          ✅
+        </div>
+      </div>
+    </div>
+
+    <!-- Dynamic Alert Banner -->
+    <div id="alertBanner" class="alert-banner">
+      <span>✅</span>
+      <span id="alertText">STATUS SAFE! You are well within your budget. Remaining balance: ৳ 24930.00.</span>
+    </div>
+
+    <!-- Budget Consumption Progress -->
+    <div class="progress-section">
+      <div class="progress-labels">
+        <span>Budget Consumption Progress</span>
+        <span id="progressText">16.9% Used</span>
+      </div>
+      <div class="progress-track">
+        <div id="progressBar" class="progress-bar" style="width: 16.9%;"></div>
+      </div>
+    </div>
+
+    <!-- Main Grid -->
+    <div class="main-grid">
+
+      <!-- Left Panel: Form -->
+      <div class="panel">
+        <h2 class="panel-header-blue">➕ Add New Expense</h2>
+
+        <form id="addExpenseForm" onsubmit="handleAddExpense(event)">
+          <!-- Date -->
+          <div class="form-group">
+            <label class="form-label">DATE (DD-MM-YYYY)</label>
+            <input type="text" id="inputDate" class="input-pill" value="24-11-2026" required>
+          </div>
+
+          <!-- Category -->
+          <div class="form-group">
+            <label class="form-label">CATEGORY</label>
+            <div class="category-grid">
+              <div id="catBtnFood" class="cat-btn cat-food" onclick="chooseCategory('Food')">
+                🍔 FOOD
+              </div>
+              <div id="catBtnTransport" class="cat-btn cat-transport inactive" onclick="chooseCategory('Transport')">
+                🚌 TRANSPORT
+              </div>
+              <div id="catBtnStudy" class="cat-btn cat-study inactive" onclick="chooseCategory('Study')">
+                📚 STUDY
+              </div>
+              <div id="catBtnOthers" class="cat-btn cat-others inactive" onclick="chooseCategory('Others')">
+                💡 OTHERS
+              </div>
+            </div>
+          </div>
+
+          <!-- Amount -->
+          <div class="form-group">
+            <label class="form-label">AMOUNT (৳)</label>
+            <input type="number" id="inputAmount" class="input-pill" placeholder="AMOUNT (৳)" step="any" min="0.01" required>
+          </div>
+
+          <!-- Note -->
+          <div class="form-group">
+            <label class="form-label">SHORT NOTE / DESCRIPTION</label>
+            <input type="text" id="inputNote" class="input-pill" placeholder="Short description..." required>
+          </div>
+
+          <!-- Submit Button -->
+          <button type="submit" class="btn-submit-expense">
+            Add Expense
+          </button>
+        </form>
+      </div>
+
+      <!-- Right Panel: Search, Charts & Table -->
+      <div class="panel">
+
+        <!-- Top Analytics & Search Row -->
+        <div class="top-analytics-row">
+          <!-- Search & Filter -->
+          <div class="search-filter-col">
+            <div class="search-input-wrapper">
+              <span class="search-icon-pos">🔍</span>
+              <input type="text" id="searchInput" placeholder="Search by note, category or date..." oninput="renderTable()">
+            </div>
+            <div class="filter-pills">
+              <button class="pill-tab active" onclick="setTab('All', this)">All</button>
+              <button class="pill-tab" onclick="setTab('Food', this)">🍔 Food</button>
+              <button class="pill-tab" onclick="setTab('Transport', this)">🚌 Transport</button>
+              <button class="pill-tab" onclick="setTab('Study', this)">📚 Study</button>
+              <button class="pill-tab" onclick="setTab('Others', this)">💡 Others</button>
+            </div>
+          </div>
+
+          <!-- Charts: Donut & Bar -->
+          <div class="charts-row">
+            <!-- Category Spending Donut -->
+            <div class="chart-box">
+              <div class="chart-title">Category Spending</div>
+              <div class="chart-container">
+                <svg width="74" height="74" viewBox="0 0 42 42" class="donut">
+                  <circle cx="21" cy="21" r="15.915" fill="transparent" stroke="#e2e8f0" stroke-width="6"></circle>
+                  <circle id="donutSegFood" cx="21" cy="21" r="15.915" fill="transparent" stroke="#38bdf8" stroke-width="6" stroke-dasharray="70 30" stroke-dashoffset="25"></circle>
+                  <circle id="donutSegOthers" cx="21" cy="21" r="15.915" fill="transparent" stroke="#818cf8" stroke-width="6" stroke-dasharray="30 70" stroke-dashoffset="95"></circle>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Monthly/Category Expense Bars -->
+            <div class="chart-box">
+              <div class="chart-title">Monthly Expense</div>
+              <div class="chart-container" style="align-items: flex-end; justify-content: center; gap: 6px;">
+                <div id="bar1" style="width: 10px; height: 50px; background: #38bdf8; border-radius: 4px;"></div>
+                <div id="bar2" style="width: 10px; height: 25px; background: #f472b6; border-radius: 4px;"></div>
+                <div id="bar3" style="width: 10px; height: 38px; background: #fbbf24; border-radius: 4px;"></div>
+                <div id="bar4" style="width: 10px; height: 55px; background: #86efac; border-radius: 4px;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Expenses Section Header -->
+        <div class="table-section-header">
+          <h2>Expenses</h2>
+          <div class="table-tools">
+            <button class="btn-tool" onclick="alert('Date range filter: Showing all records')">
+              Date-range ⌵
+            </button>
+            <button class="btn-tool" onclick="exportCSV()">
+              Export CSV/PDF
+            </button>
+          </div>
+        </div>
+
+        <!-- Table -->
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 50px;">NO.</th>
+                <th>DATE</th>
+                <th>CATEGORY</th>
+                <th>DESCRIPTION</th>
+                <th style="text-align: right;">AMOUNT</th>
+                <th style="width: 60px; text-align: center;">ACTION</th>
+              </tr>
+            </thead>
+            <tbody id="expenseTableBody">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- Edit Budget Modal -->
+<div id="budgetModal" class="modal-overlay">
+  <div class="modal-box">
+    <h3>⚙️ Edit Monthly Budget</h3>
+    <p style="color: #64748b; font-size: 0.85rem; margin-bottom: 14px;">
+      Set your target total budget to evaluate spending alerts.
+    </p>
+    <div class="form-group">
+      <label class="form-label">Budget Amount (৳)</label>
+      <input type="number" id="modalBudgetVal" class="input-pill" min="1" step="any">
+    </div>
+    <div class="modal-btns">
+      <button class="btn btn-edit-budget" onclick="closeBudgetModal()">Cancel</button>
+      <button class="btn btn-download" onclick="saveBudgetModal()">Save Budget</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ==========================================================================
+  // AUTHENTICATION LOGIC (Login, Register & Session)
+  // ==========================================================================
+  let authMode = "login"; // "login" or "register"
+
+  // Pre-configured registered users (with demo account)
+  const DEFAULT_USERS = [
+    { name: "Tanvir Ahmed", email: "student@cse.edu", password: "123456" }
+  ];
+
+  let users = JSON.parse(localStorage.getItem("pe_users")) || DEFAULT_USERS;
+  let currentUser = JSON.parse(localStorage.getItem("pe_current_user")) || null;
+
+  function switchAuthTab(mode) {
+    authMode = mode;
+    const tabIn = document.getElementById("tabSignIn");
+    const tabUp = document.getElementById("tabSignUp");
+    const nameGrp = document.getElementById("authNameGroup");
+    const btnSubmit = document.getElementById("btnAuthSubmit");
+
+    if (mode === "register") {
+      tabIn.classList.remove("active");
+      tabUp.classList.add("active");
+      nameGrp.style.display = "block";
+      btnSubmit.textContent = "Create Account";
+    } else {
+      tabUp.classList.remove("active");
+      tabIn.classList.add("active");
+      nameGrp.style.display = "none";
+      btnSubmit.textContent = "Sign In";
+    }
+  }
+
+  function handleAuthSubmit(e) {
+    e.preventDefault();
+    const email = document.getElementById("authEmail").value.trim().toLowerCase();
+    const password = document.getElementById("authPass").value.trim();
+
+    if (authMode === "register") {
+      const name = document.getElementById("authName").value.trim();
+      if (!name || !email || !password) {
+        alert("Please fill in all registration fields!");
+        return;
+      }
+      const existing = users.find(u => u.email === email);
+      if (existing) {
+        alert("This email/username is already registered! Please sign in.");
+        return;
+      }
+      const newUser = { name, email, password };
+      users.push(newUser);
+      localStorage.setItem("pe_users", JSON.stringify(users));
+      loginUser(newUser);
+    } else {
+      // Login check
+      const matched = users.find(u => u.email === email && u.password === password);
+      if (matched) {
+        loginUser(matched);
+      } else {
+        alert("Invalid email or password! Tip: Click 'Quick Demo Login' to enter instantly.");
+      }
+    }
+  }
+
+  function handleDemoLogin() {
+    const demoUser = users[0];
+    loginUser(demoUser);
+  }
+
+  function loginUser(user) {
+    currentUser = user;
+    localStorage.setItem("pe_current_user", JSON.stringify(user));
+    showDashboard();
+  }
+
+  function handleLogout() {
+    currentUser = null;
+    localStorage.removeItem("pe_current_user");
+    document.getElementById("dashboardSection").style.display = "none";
+    document.getElementById("authSection").style.display = "flex";
+  }
+
+  // ==========================================================================
+  // MULTI-USER DATA ISOLATION (Separate storage per account)
+  // ==========================================================================
+  const DEFAULT_LIST = [
+    { date: "24-11-2026", category: "Food", amount: 2400.00, note: "nothing" },
+    { date: "26-11-2026", category: "Food", amount: 2000.00, note: "burger and fried rice" },
+    { date: "24-11-2026", category: "Food", amount: 120.00, note: "Lunch with friends" },
+    { date: "26-11-2026", category: "Study", amount: 350.00, note: "Programming Books" },
+    { date: "25-11-2026", category: "Transport", amount: 200.00, note: "Bus fare to campus" }
+  ];
+
+  let budget = 30000.00;
+  let expenses = [];
+  let selectedCategory = "Food";
+  let activeTab = "All";
+
+  function getUserKey(email) {
+    return "pe_user_" + email.toLowerCase().replace(/[^a-z0-9]/g, "_");
+  }
+
+  // Load data specifically for the logged in user
+  function loadUserData(user) {
+    if (!user) return;
+    const key = getUserKey(user.email);
+    const saved = localStorage.getItem(key);
+
+    if (saved) {
+      try {
+        const parsed = JSON.parse(saved);
+        budget = typeof parsed.budget === 'number' ? parsed.budget : 30000.00;
+        expenses = Array.isArray(parsed.expenses) ? parsed.expenses : [];
+      } catch (e) {
+        budget = 30000.00;
+        expenses = [];
+      }
+    } else {
+      // First time this user logs in:
+      if (user.email === "student@cse.edu") {
+        // Demo account loads default demo samples
+        budget = 30000.00;
+        expenses = JSON.parse(JSON.stringify(DEFAULT_LIST));
+      } else {
+        // Any newly registered user starts COMPLETELY FRESH with empty list!
+        budget = 20000.00;
+        expenses = [];
+      }
+      persist();
+    }
+  }
+
+  function persist() {
+    if (!currentUser) return;
+    const key = getUserKey(currentUser.email);
+    localStorage.setItem(key, JSON.stringify({
+      budget: budget,
+      expenses: expenses
+    }));
+  }
+
+  function showDashboard() {
+    document.getElementById("authSection").style.display = "none";
+    document.getElementById("dashboardSection").style.display = "block";
+
+    // Set user profile in header
+    const displayName = currentUser ? (currentUser.name || currentUser.email) : "Student";
+    document.getElementById("userNameLabel").textContent = displayName;
+    document.getElementById("userInitial").textContent = displayName.charAt(0).toUpperCase();
+
+    // Load THIS specific user's own data
+    loadUserData(currentUser);
+
+    // Set today's date dynamically
+    const today = new Date();
+    const dd = String(today.getDate()).padStart(2, '0');
+    const mm = String(today.getMonth() + 1).padStart(2, '0');
+    const inDate = document.getElementById('inputDate');
+    if (inDate) {
+      inDate.value = `${dd}-${mm}-${today.getFullYear()}`;
+    }
+
+    renderAll();
+  }
+
+  function chooseCategory(cat) {
+    selectedCategory = cat;
+    const cats = ['Food', 'Transport', 'Study', 'Others'];
+    cats.forEach(c => {
+      const el = document.getElementById(`catBtn${c}`);
+      if (c === cat) {
+        el.classList.remove('inactive');
+      } else {
+        el.classList.add('inactive');
+      }
+    });
+  }
+
+  function setTab(tab, btn) {
+    activeTab = tab;
+    document.querySelectorAll('.pill-tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderTable();
+  }
+
+  function handleAddExpense(e) {
+    e.preventDefault();
+    const date = document.getElementById('inputDate').value.trim();
+    const amount = parseFloat(document.getElementById('inputAmount').value);
+    const note = document.getElementById('inputNote').value.trim();
+
+    if (!date || isNaN(amount) || amount <= 0 || !note) {
+      alert("Please fill all fields!");
+      return;
+    }
+
+    expenses.unshift({
+      date: date,
+      category: selectedCategory,
+      amount: amount,
+      note: note
+    });
+
+    persist();
+    renderAll();
+
+    document.getElementById('inputAmount').value = '';
+    document.getElementById('inputNote').value = '';
+  }
+
+  function deleteRow(idx) {
+    if (confirm("Delete this expense?")) {
+      expenses.splice(idx, 1);
+      persist();
+      renderAll();
+    }
+  }
+
+  function openBudgetModal() {
+    document.getElementById('modalBudgetVal').value = budget;
+    document.getElementById('budgetModal').style.display = 'flex';
+  }
+
+  function closeBudgetModal() {
+    document.getElementById('budgetModal').style.display = 'none';
+  }
+
+  function saveBudgetModal() {
+    const val = parseFloat(document.getElementById('modalBudgetVal').value);
+    if (!isNaN(val) && val > 0) {
+      budget = val;
+      persist();
+      renderAll();
+      closeBudgetModal();
+    }
+  }
+
+  function resetAll() {
+    if (confirm("Reset your expenses data?")) {
+      if (currentUser && currentUser.email === "student@cse.edu") {
+        budget = 30000.00;
+        expenses = JSON.parse(JSON.stringify(DEFAULT_LIST));
+      } else {
+        budget = 20000.00;
+        expenses = [];
+      }
+      persist();
+      renderAll();
+    }
+  }
+
+  function downloadExpensesTxt() {
+    let text = "";
+    expenses.forEach(e => {
+      text += `${e.date} ${e.category} ${e.amount.toFixed(2)} ${e.note}\n`;
+    });
+    const blob = new Blob([text], { type: "text/plain" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "expenses.txt";
+    a.click();
+  }
+
+  function exportCSV() {
+    let csv = "Date,Category,Description,Amount\n";
+    expenses.forEach(e => {
+      csv += `"${e.date}","${e.category}","${e.note}",${e.amount.toFixed(2)}\n`;
+    });
+    const blob = new Blob([csv], { type: "text/csv" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "expenses.csv";
+    a.click();
+  }
+
+  function renderAll() {
+    const totalSpent = expenses.reduce((s, x) => s + x.amount, 0);
+    const remaining = budget - totalSpent;
+    const percent = budget > 0 ? (totalSpent / budget) * 100 : 0;
+
+    // KPI Cards
+    document.getElementById('kpiBudget').textContent = `৳ ${budget.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    document.getElementById('kpiSpent').textContent = `৳ ${totalSpent.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    document.getElementById('kpiCount').textContent = `${expenses.length} record(s) logged`;
+    document.getElementById('kpiRemaining').textContent = `৳ ${remaining.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    document.getElementById('kpiPercent').textContent = `${percent.toFixed(1)}%`;
+
+    // Progress Bar
+    const pBar = document.getElementById('progressBar');
+    pBar.style.width = `${Math.min(percent, 100)}%`;
+    document.getElementById('progressText').textContent = `${percent.toFixed(1)}% Used`;
+
+    // Banner & Status
+    const banner = document.getElementById('alertBanner');
+    const alertText = document.getElementById('alertText');
+    const statusText = document.getElementById('kpiStatus');
+    const statusIconBox = document.getElementById('kpiStatusIconBox');
+
+    if (totalSpent > budget) {
+      banner.className = "alert-banner danger";
+      banner.querySelector("span:first-child").textContent = "🚨";
+      alertText.textContent = `DANGER ALERT! You have exceeded your budget by ৳ ${(totalSpent - budget).toFixed(2)} (Over 100%). Stop spending!`;
+      pBar.style.background = "#ef4444";
+      statusText.textContent = "Danger! Over budget";
+      statusIconBox.style.background = "#fee2e2";
+      statusIconBox.style.color = "#dc2626";
+      statusIconBox.textContent = "🚨";
+    } else if (percent >= 80.0) {
+      banner.className = "alert-banner warning";
+      banner.querySelector("span:first-child").textContent = "⚠️";
+      alertText.textContent = `WARNING ALERT! You have consumed ${percent.toFixed(1)}% of your budget. Remaining: ৳ ${remaining.toFixed(2)}. Spend carefully!`;
+      pBar.style.background = "#f59e0b";
+      statusText.textContent = "Warning! Near limit";
+      statusIconBox.style.background = "#fef3c7";
+      statusIconBox.style.color = "#d97706";
+      statusIconBox.textContent = "⚠️";
+    } else {
+      banner.className = "alert-banner";
+      banner.querySelector("span:first-child").textContent = "✅";
+      alertText.textContent = `STATUS SAFE! You are well within your budget. Remaining balance: ৳ ${remaining.toFixed(2)}.`;
+      pBar.style.background = "linear-gradient(90deg, #0369a1, #10b981)";
+      statusText.textContent = "Safe & within limit";
+      statusIconBox.style.background = "#dcfce7";
+      statusIconBox.style.color = "#16a34a";
+      statusIconBox.textContent = "✅";
+    }
+
+    // Dynamic Donut & Category Bar updates
+    const foodTotal = expenses.filter(x => x.category === 'Food').reduce((s, x) => s + x.amount, 0);
+    const foodPct = totalSpent > 0 ? Math.round((foodTotal / totalSpent) * 100) : 0;
+    const othersPct = totalSpent > 0 ? (100 - foodPct) : 0;
+    const donutFood = document.getElementById('donutSegFood');
+    const donutOthers = document.getElementById('donutSegOthers');
+    if (donutFood && donutOthers) {
+      if (totalSpent === 0) {
+        donutFood.setAttribute('stroke-dasharray', '0 100');
+        donutOthers.setAttribute('stroke-dasharray', '0 100');
+      } else {
+        donutFood.setAttribute('stroke-dasharray', `${foodPct} ${100 - foodPct}`);
+        donutOthers.setAttribute('stroke-dasharray', `${othersPct} ${100 - othersPct}`);
+        donutOthers.setAttribute('stroke-dashoffset', `${100 - foodPct + 25}`);
+      }
+    }
+
+    const catTotals = {
+      Food: expenses.filter(x => x.category === 'Food').reduce((s, x) => s + x.amount, 0),
+      Transport: expenses.filter(x => x.category === 'Transport').reduce((s, x) => s + x.amount, 0),
+      Study: expenses.filter(x => x.category === 'Study').reduce((s, x) => s + x.amount, 0),
+      Others: expenses.filter(x => x.category === 'Others').reduce((s, x) => s + x.amount, 0)
+    };
+    const maxVal = Math.max(...Object.values(catTotals), 1);
+    const b1 = document.getElementById('bar1');
+    const b2 = document.getElementById('bar2');
+    const b3 = document.getElementById('bar3');
+    const b4 = document.getElementById('bar4');
+    if (b1 && b2 && b3 && b4) {
+      b1.style.height = totalSpent > 0 ? `${Math.max((catTotals.Food / maxVal) * 55, 6)}px` : '4px';
+      b2.style.height = totalSpent > 0 ? `${Math.max((catTotals.Transport / maxVal) * 55, 6)}px` : '4px';
+      b3.style.height = totalSpent > 0 ? `${Math.max((catTotals.Study / maxVal) * 55, 6)}px` : '4px';
+      b4.style.height = totalSpent > 0 ? `${Math.max((catTotals.Others / maxVal) * 55, 6)}px` : '4px';
+    }
+
+    renderTable();
+  }
+
+  function renderTable() {
+    const tbody = document.getElementById('expenseTableBody');
+    const query = document.getElementById('searchInput').value.toLowerCase();
+
+    const filtered = expenses.filter(x => {
+      const matchTab = activeTab === 'All' || x.category === activeTab;
+      const matchQ = x.note.toLowerCase().includes(query) ||
+                     x.category.toLowerCase().includes(query) ||
+                     x.date.includes(query);
+      return matchTab && matchQ;
+    });
+
+    tbody.innerHTML = '';
+
+    if (filtered.length === 0) {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td colspan="6" style="text-align: center; padding: 42px 16px; color: #94a3b8;">
+          <div style="font-size: 34px; margin-bottom: 6px;">📋</div>
+          <div style="font-weight: 700; color: #475569; font-size: 0.95rem;">
+            ${expenses.length === 0 ? "No expenses recorded yet!" : "No matching expenses found"}
+          </div>
+          <div style="font-size: 0.8rem; margin-top: 4px; color: #94a3b8;">
+            ${expenses.length === 0 ? "You are logged in with a fresh account. Add your first expense on the left!" : "Try searching another term or choosing another category tab."}
+          </div>
+        </td>
+      `;
+      tbody.appendChild(tr);
+      return;
+    }
+
+    filtered.forEach((x, i) => {
+      const origIdx = expenses.indexOf(x);
+      const catClass = `badge-${x.category.toLowerCase()}`;
+
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td class="col-no">#${i + 1}</td>
+        <td>${x.date}</td>
+        <td><span class="badge-cat ${catClass}">${x.category}</span></td>
+        <td class="desc-cell">${x.note}</td>
+        <td class="amount-cell" style="text-align: right;">৳ ${x.amount.toFixed(2)}</td>
+        <td style="text-align: center;">
+          <button class="btn-delete-row" title="Delete" onclick="deleteRow(${origIdx})">🗑️</button>
+        </td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+
+  // Check login state on initial page load
+  if (currentUser) {
+    showDashboard();
+  } else {
+    document.getElementById("authSection").style.display = "flex";
+    document.getElementById("dashboardSection").style.display = "none";
+  }
+</script>
+
+</body>
+</html>
